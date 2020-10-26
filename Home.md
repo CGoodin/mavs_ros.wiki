@@ -1,0 +1,1 @@
+The mavs_avt_example is a ROS package intended to be used as an example implementation of the [AVT-341](https://github.com/CGoodin/avt_341) autonomy stack.
