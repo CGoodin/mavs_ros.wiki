@@ -17,6 +17,7 @@ The vehicle node simulates a vehicle using the [MAVS RP3D vehicle model](https:/
 * *~rp3d_vehicle_file* (string, default: "/home/msucavs/mavs/data/vehicles/rp3d_vehicles/mrzr4.json") The MAVS Vehicle file to load.
 * *~soil_strength* (double, default: 250.0) The desired cone-index of the soil.
 * *~surface_type* (string, default: "dry") Soil type may be "clay", "sand", or "dry", which denotes dry pavement.
+* *~debug_camera* (bool, default: "false") Set to true to turn on a rendering of the simulation for debugging purposes.
 * *~Initial_X_Position* (double, default: -50.0) The initial x-position of the vehicle in local ENU.
 * *~Initial_Y_Position* (double, default: 0.0) The initial y-position of the vehicle in local ENU.
 * *~Initial_Heading* (double, default: 0.0) The initial heading of the vehicle, in radians north of east.
