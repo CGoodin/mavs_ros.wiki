@@ -5,18 +5,18 @@ The example launch file has several parts. The first few lines set the global sc
 <arg name="vehicle_file_arg" default="/home/msucavs/mavs/data/vehicles/rp3d_vehicles/mrzr4.json" />
 ```
 
-The next lines remap the autonomy messages from the [avt_341 autonomy package](https://github.com/CGoodin/avt_341) namespace to the mavs_avt namespace.
+The next lines remap the autonomy messages from the [NATURE stack](https://github.com/CGoodin/nature-stack) namespace to the mavs_avt namespace.
 ```xml
-<arg name="cmd_vel_topic_arg" default="avt_341/cmd_vel" />
-<arg name="point_cloud_topic_arg" default="avt_341/points" />
-<arg name="odometry_topic_arg" default="avt_341/odometry" />
+  <arg name="cmd_vel_topic_arg" default="nature/cmd_vel" />
+  <arg name="point_cloud_topic_arg" default="nature/points" />
+  <arg name="odometry_topic_arg" default="nature/odometry" />
 ```
 
 The following block launches the [vehicle node](wiki/mavs_vehicle_node.md).
 ```xml
-<node name="mavs_avt_vehcicle_node" pkg="mavs_avt_example" type="mavs_avt_vehicle_node" output="screen" required="true" >
-  <remap from="mavs_avt/cmd_vel" to="$(arg cmd_vel_topic_arg)"/> 
-  <remap from="mavs_avt/odometry" to="$(arg odometry_topic_arg)"/> 
+<node name="mavs_vehcicle_node" pkg="mavs_ros" type="mavs_vehicle_node" output="screen" required="true" >
+  <remap from="mavs_ros/cmd_vel" to="$(arg cmd_vel_topic_arg)"/> 
+  <remap from="mavs_ros/odometry" to="$(arg odometry_topic_arg)"/> 
   <param name="rp3d_vehicle_file" value="$(arg vehicle_file_arg)" />
   <param name = "Initial_X_Position" value = "-50.0"/>
   <param name = "Initial_Y_Position" value = "0.0"/>
@@ -29,8 +29,8 @@ The following block launches the [vehicle node](wiki/mavs_vehicle_node.md).
 
 The last block launches the sensors node.
 ```xml
-<node name="mavs_avt_sensors_node" pkg="mavs_avt_example" type="mavs_avt_sensors_node" output="screen" required="true" >
-  <remap from="mavs_avt/point_cloud2" to="$(arg point_cloud_topic_arg)"/> 
+<node name="mavs_sensors_node" pkg="mavs_ros" type="mavs_sensors_node" output="screen" required="true" >
+  <remap from="mavs_ros/point_cloud2" to="$(arg point_cloud_topic_arg)"/> 
   <param name= "debug_camera" value="true" />
   <param name= "use_lidar" value="true" />
   <param name= "display_lidar" value="true" />
@@ -42,4 +42,4 @@ The last block launches the sensors node.
 </node>
 ```
 
-This launch file can now be included from the [autonomy launch file](https://github.com/CGoodin/avt_341/wiki/launch_file).
+This launch file can now be included from the [autonomy launch file](https://github.com/CGoodin/nature-stack/blob/master/launch/mavs_example.launch).

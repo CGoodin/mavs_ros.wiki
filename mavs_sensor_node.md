@@ -2,10 +2,10 @@
 The sensor node simulates a vehicle-mounted lidar.
 
 ## Subuscribed Topics
-* *mavs_avt/odometry_true* ([nav_msgs/Odometry](http://docs.ros.org/en/kinetic/api/nav_msgs/html/msg/Odometry.html)) The "true" state of the vehicle, as calculated by the vehicle dynamics simulation.
+* *mavs_ros/odometry_true* ([nav_msgs/Odometry](http://docs.ros.org/en/kinetic/api/nav_msgs/html/msg/Odometry.html)) The "true" state of the vehicle, as calculated by the vehicle dynamics simulation.
 
 ## Published Topics
-* *mavs_avt/point_cloud2* ([sensor_msgs/PointCloud2](http://docs.ros.org/en/kinetic/api/sensor_msgs/html/msg/PointCloud2.html)) The measured point cloud from one revolution of the sensor.
+* *mavs_ros/point_cloud2* ([sensor_msgs/PointCloud2](http://docs.ros.org/en/kinetic/api/sensor_msgs/html/msg/PointCloud2.html)) The measured point cloud from one revolution of the sensor.
 
 ## Parameters
 * *~scene_file* (string, default: "/home/msucavs/mavs/data/scenes/forester_scene_less_trees_simple.json") Full path to the MAVS scene to load.
